@@ -1,0 +1,35 @@
+{
+  "name": "Selkies Linux Desktop",
+  "image": "ghcr.io/selkies-project/selkies/desktop:latest-ubuntu26.04",
+  "overrideCommand": false,
+  "remoteUser": "ubuntu",
+  "runArgs": ["--shm-size=2g"],
+  "postCreateCommand": "bash \"${containerWorkspaceFolder}/.devcontainer/persist-user-data.sh\"",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Selkies desktop",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "containerEnv": {
+    "XDG_DATA_HOME": "${containerWorkspaceFolder}/persistent-data/xdg-data",
+    "PASSWD": "Castle",
+    "SELKIES_BASIC_AUTH_USER": "Sand",
+    "SELKIES_BASIC_AUTH_PASSWORD": "Castle",
+    "SELKIES_ENABLE_BASIC_AUTH": "true",
+    "SELKIES_ENABLE_HTTPS": "false",
+    "SELKIES_MODE": "websockets",
+    "SELKIES_ENCODER": "h264enc",
+    "SELKIES_FRAMERATE": "30",
+    "SELKIES_VIDEO_BITRATE": "5000",
+    "SELKIES_CONGESTION_CONTROL": "true",
+    "SELKIES_WEBRTC_PACER": "true",
+    "SELKIES_CPU_ENCODE_THREADING": "true",
+    "SELKIES_ENABLE_RESIZE": "true",
+    "SELKIES_USE_BROWSER_CURSORS": "true",
+    "SELKIES_USE_PAINT_OVER_QUALITY": "true",
+    "SELKIES_AUDIO_FRAME_DURATION_MS": "10"
+  }
+}
